@@ -21,6 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include <stdio.h>
 
 /* USER CODE END Includes */
 
@@ -49,7 +50,8 @@ TIM_HandleTypeDef htim3;
 UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
-
+#define ADC_BUF_LEN 64U
+static volatile uint16_t adc_buf[ADC_BUF_LEN];
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -104,10 +106,29 @@ int main(void)
   MX_ADC1_Init();
   MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
+/* USER CODE BEGIN 2 */
 if (HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1) != HAL_OK)
 {
     Error_Handler();
 }
+
+if (HAL_ADCEx_Calibration_Start(&hadc1) != HAL_OK)
+{
+    Error_Handler();
+}
+
+/* DMA를 먼저 준비하고, 그 다음 TIM3에서 ADC 트리거를 발생시킵니다. */
+if (HAL_ADC_Start_DMA(&hadc1, (uint32_t *)adc_buf, ADC_BUF_LEN) != HAL_OK)
+{
+    Error_Handler();
+}
+
+if (HAL_TIM_Base_Start(&htim3) != HAL_OK)
+{
+    Error_Handler();
+}
+/* USER CODE END 2 */
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -115,10 +136,21 @@ if (HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1) != HAL_OK)
   while (1)
   {
     /* USER CODE END WHILE */
-uint8_t msg[] = "USART2 OK\r\n";
-  HAL_UART_Transmit(&huart2, msg, sizeof(msg) - 1, 100);
-  HAL_Delay(1000);
+
     /* USER CODE BEGIN 3 */
+    char msg[32];
+    unsigned int sample = (unsigned int)adc_buf[0];
+    int len = snprintf(msg, sizeof(msg), "ADC: %u\r\n", sample);
+
+    if (len > 0 && len < (int)sizeof(msg))
+    {
+    HAL_UART_Transmit(&huart2, (uint8_t *)msg, (uint16_t)len, 100);
+}
+
+HAL_Delay(500);
+
+    
+    
   }
   /* USER CODE END 3 */
 }
