@@ -105,7 +105,9 @@ if (HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1) != HAL_OK)
   while (1)
   {
     /* USER CODE END WHILE */
-
+uint8_t msg[] = "USART2 OK\r\n";
+HAL_UART_Transmit(&huart2, msg, sizeof(msg) - 1, 100);
+HAL_Delay(1000);
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
