@@ -140,6 +140,8 @@ if (HAL_TIM_Base_Start(&htim3) != HAL_OK)
     /* USER CODE BEGIN 3 */
     char msg[32];
     unsigned int sample = (unsigned int)adc_buf[0];
+    unsigned int pulse = (sample * 3600U) / 4095U;
+    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, pulse);
     int len = snprintf(msg, sizeof(msg), "ADC: %u\r\n", sample);
 
     if (len > 0 && len < (int)sizeof(msg))
