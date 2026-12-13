@@ -32,4 +32,4 @@ SYSCLK/APB2=72 MHz, APB1=36 MHz, TIM3=72 MHz. AD2 GND와 보드 GND를 공통 �
 이 프로젝트는 기존 예제의 생성 소스를 수정한 버전이며 CubeMX `.ioc`는 포함하지 않는다. CubeMX에서 위 설정으로 `.ioc`를 별도 생성할 때는 MSP의 TIM1/GPIO 초기화를 CubeMX에 맡기고, 사용자 로직만 해당 USER CODE 구간으로 옮긴다. `WHILE` 구간의 기본 루프를 중복 복사하지 않는다.
 
 ## 시연 동영상
-촬영 후 YouTube 링크와 공개 방식(전체 공개 또는 비공개+공유)을 여기에 기입한다.
+https://youtu.be/GOMrN0w8_SE(일부공개)
